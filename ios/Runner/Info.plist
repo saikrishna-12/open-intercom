@@ -4,6 +4,16 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Camera is used to scan OpenIntercom room QR codes.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Microphone is used for OpenIntercom voice communication.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>OpenIntercom connects phones on the same Wi-Fi for intercom signaling.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_openintercom._tcp</string>
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
