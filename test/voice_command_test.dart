@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:open_intercom/services/voice_commands.dart';
+import 'package:near_talk/services/voice_commands.dart';
 
 void main() {
   test('matches mute and unmute phrases', () {
     expect(
-      VoiceCommandService.matchCommand('please mute my intercom'),
+      VoiceCommandService.matchCommand('please mute my mic'),
       VoiceCommand.mute,
     );
     expect(
-      VoiceCommandService.matchCommand('unmute my intercom now'),
+      VoiceCommandService.matchCommand('unmute my mic now'),
       VoiceCommand.unmute,
     );
   });

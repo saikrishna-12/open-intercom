@@ -1,8 +1,10 @@
-# OpenIntercom
+# NearTalk
 
-Local Wi‑Fi intercom for Android and iOS. Phones on the same hotspot or Wi‑Fi talk in real time — **no internet required**.
+Local Wi‑Fi **group voice / walkie-talkie** for Android and iOS. Phones on the same hotspot or Wi‑Fi talk in real time — **no internet required**.
 
 One phone hosts a room (signaling + audio relay). Others join by QR code or host IP. Supports full duplex, push-to-talk, mute, mic noise profiles, and on-device voice commands.
+
+> **Name note:** This project is **NearTalk**, an independent open-source hobby app. It is **not** affiliated with, endorsed by, or related to Intercom, Inc. or the Intercom customer-messaging product.
 
 ## Features
 
@@ -63,8 +65,8 @@ In a room, tap **Voice command**, then say:
 
 | Phrase | Action |
 |--------|--------|
-| Mute my intercom | Mute your mic |
-| Unmute my intercom | Unmute your mic |
+| Mute my mic | Mute your mic |
+| Unmute my mic | Unmute your mic |
 | Switch to full duplex | Host: open-mic mode |
 | Switch to walkie-talkie | Host: push-to-talk |
 | Leave room | Guest leaves |
@@ -147,4 +149,4 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## License
 
-Private project — all rights reserved unless otherwise stated.
+[MIT](LICENSE) © 2026 saikrishna-12

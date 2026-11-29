@@ -1,5 +1,5 @@
-name: open_intercom
-description: Local Wi-Fi intercom for Android and iOS.
+name: near_talk
+description: Local Wi-Fi walkie-talkie / group voice for Android and iOS.
 publish_to: 'none'
 version: 1.0.0+1
 

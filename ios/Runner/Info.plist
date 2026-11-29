@@ -5,19 +5,19 @@
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Camera is used to scan OpenIntercom room QR codes.</string>
+	<string>Camera is used to scan NearTalk room QR codes.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Microphone is used for OpenIntercom voice communication.</string>
+	<string>Microphone is used for NearTalk voice communication.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>OpenIntercom connects phones on the same Wi-Fi for intercom signaling.</string>
+	<string>NearTalk connects phones on the same Wi-Fi for local group voice.</string>
 	<key>NSBonjourServices</key>
 	<array>
-		<string>_openintercom._tcp</string>
+		<string>_NearTalk._tcp</string>
 	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Open Intercom</string>
+	<string>NearTalk</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -25,7 +25,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>open_intercom</string>
+	<string>near_talk</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

@@ -109,7 +109,7 @@ class SignalingServer {
     if (request.uri.path != '/ws') {
       request.response
         ..statusCode = HttpStatus.notFound
-        ..write('OpenIntercom signaling — use /ws')
+        ..write('NearTalk signaling — use /ws')
         ..close();
       return;
     }

@@ -12,7 +12,7 @@ class JoinInvite {
   final int port;
   final String? roomId;
 
-  static const appId = 'openintercom';
+  static const appId = 'neartalk';
   static const version = 1;
 
   Map<String, dynamic> toJson() => {
@@ -27,7 +27,7 @@ class JoinInvite {
 
   String get shareText {
     final room = (roomId == null || roomId!.isEmpty) ? '' : ' room $roomId';
-    return 'OpenIntercom$room → $hostIp:$port';
+    return 'NearTalk$room → $hostIp:$port';
   }
 
   /// Parses QR / pasted invite text.
@@ -49,19 +49,27 @@ class JoinInvite {
       }
     }
 
-    // openintercom://join?ip=...&port=...&room=...
+    // neartalk://join?ip=...&port=...&room=...
+    // Legacy scheme openintercom:// is still accepted for old QR codes.
     final uri = Uri.tryParse(text);
-    if (uri != null &&
-        (uri.scheme == 'openintercom' || uri.host == 'join' || uri.path.contains('join'))) {
-      final ip = uri.queryParameters['ip'];
-      if (ip != null && ip.isNotEmpty) {
-        final port =
-            int.tryParse(uri.queryParameters['port'] ?? '') ?? 7420;
-        return JoinInvite(
-          hostIp: ip,
-          port: port,
-          roomId: uri.queryParameters['room'],
-        );
+    if (uri != null) {
+      final scheme = uri.scheme.toLowerCase();
+      final isNearTalkScheme =
+          scheme == 'neartalk' ||
+          scheme == 'openintercom' ||
+          uri.host == 'join' ||
+          uri.path.contains('join');
+      if (isNearTalkScheme) {
+        final ip = uri.queryParameters['ip'];
+        if (ip != null && ip.isNotEmpty) {
+          final port =
+              int.tryParse(uri.queryParameters['port'] ?? '') ?? 7420;
+          return JoinInvite(
+            hostIp: ip,
+            port: port,
+            roomId: uri.queryParameters['room'],
+          );
+        }
       }
     }
 

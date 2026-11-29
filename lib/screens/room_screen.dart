@@ -9,7 +9,7 @@ import '../models/join_invite.dart';
 import '../models/participant.dart';
 import '../models/room_message.dart';
 import '../services/audio_settings_store.dart';
-import '../services/intercom_audio.dart';
+import '../services/room_audio.dart';
 import '../services/signaling_client.dart';
 import '../services/signaling_server.dart';
 import '../services/voice_commands.dart';
@@ -35,7 +35,7 @@ class RoomScreen extends StatefulWidget {
 
 class _RoomScreenState extends State<RoomScreen> {
   RoomSnapshot? _snapshot;
-  IntercomAudioSession? _audio;
+  RoomAudioSession? _audio;
   bool _leaving = false;
   bool _audioReady = false;
   String? _audioError;
@@ -73,7 +73,7 @@ class _RoomScreenState extends State<RoomScreen> {
             .firstOrNull ??
         false;
 
-    final audio = IntercomAudioSession(
+    final audio = RoomAudioSession(
       selfId: snap.selfId,
       isHost: _isHost,
       sendSignal: _sendSignal,

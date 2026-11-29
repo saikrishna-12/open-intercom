@@ -1,4 +1,4 @@
-package com.openintercom.open_intercom
+﻿package com.neartalk.near_talk
 
 import io.flutter.embedding.android.FlutterActivity
 

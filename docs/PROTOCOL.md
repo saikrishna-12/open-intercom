@@ -135,7 +135,7 @@ Canonical QR payload:
 ```json
 {
   "v": 1,
-  "app": "openintercom",
+  "app": "neartalk",
   "ip": "192.168.43.1",
   "port": 7420,
   "room": "AB12CD34"
@@ -147,7 +147,7 @@ Accepted alternatives (parser in `JoinInvite.tryParse`):
 - `192.168.43.1`
 - `192.168.43.1:7420`
 - Share text containing `ip:port`
-- URI style `openintercom://join?ip=...&port=...&room=...`
+- URI style `neartalk://join?ip=...&port=...&room=...` (legacy `openintercom://` still parsed)
 
 ## Participant object
 

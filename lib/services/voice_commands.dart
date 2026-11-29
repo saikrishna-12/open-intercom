@@ -14,8 +14,8 @@ enum VoiceCommand {
 
 extension VoiceCommandX on VoiceCommand {
   String get phrase => switch (this) {
-    VoiceCommand.mute => 'Mute my intercom',
-    VoiceCommand.unmute => 'Unmute my intercom',
+    VoiceCommand.mute => 'Mute my mic',
+    VoiceCommand.unmute => 'Unmute my mic',
     VoiceCommand.fullDuplex => 'Switch to full duplex',
     VoiceCommand.pushToTalk => 'Switch to walkie-talkie',
     VoiceCommand.leaveRoom => 'Leave room',
@@ -40,7 +40,7 @@ typedef VoiceCommandHandler = void Function(VoiceCommand command);
 typedef VoiceStatusHandler = void Function(String status);
 typedef VoiceLevelHandler = void Function(double level);
 
-/// On-device speech recognition for intercom control phrases.
+/// On-device speech recognition for NearTalk control phrases.
 class VoiceCommandService {
   VoiceCommandService({
     required this.onCommand,
@@ -166,10 +166,19 @@ class VoiceCommandService {
 
     bool has(String a) => compact.contains(a);
 
-    if (has('unmute') || has('un mute') || has('open mic') || has('mic on')) {
+    if (has('unmute') ||
+        has('un mute') ||
+        has('open mic') ||
+        has('mic on') ||
+        has('unmute near talk') ||
+        has('unmute neartalk')) {
       return VoiceCommand.unmute;
     }
-    if (has('mute') || has('mic off') || has('microphone off')) {
+    if (has('mute') ||
+        has('mic off') ||
+        has('microphone off') ||
+        has('mute near talk') ||
+        has('mute neartalk')) {
       return VoiceCommand.mute;
     }
     if (has('full duplex') || has('full-duplex') || has('hands free') || has('hands-free')) {
@@ -181,7 +190,10 @@ class VoiceCommandService {
         has('ptt')) {
       return VoiceCommand.pushToTalk;
     }
-    if (has('end room') || has('close room') || has('stop intercom')) {
+    if (has('end room') ||
+        has('close room') ||
+        has('stop near talk') ||
+        has('stop neartalk')) {
       return VoiceCommand.endRoom;
     }
     if (has('leave') || has('disconnect') || has('exit room')) {

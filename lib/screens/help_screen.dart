@@ -14,7 +14,7 @@ class HelpScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
         children: [
-          Text('How to use OpenIntercom', style: theme.textTheme.titleLarge),
+          Text('How to use NearTalk', style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
           Text(
             'Talk between phones on the same Wi‑Fi or hotspot — no internet required.',
@@ -81,7 +81,7 @@ class HelpScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Tips: say “mute my intercom”, “unmute my intercom”, “switch to walkie-talkie”, or “switch to full duplex”. Mode changes from voice may require host privileges for the whole room.',
+            'Tips: say “mute my mic”, “unmute my mic”, “switch to walkie-talkie”, or “switch to full duplex”. Mode changes from voice may require host privileges for the whole room.',
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),

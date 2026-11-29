@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:open_intercom/models/join_invite.dart';
+import 'package:near_talk/models/join_invite.dart';
 
 void main() {
   test('parses JSON QR payload', () {
-    const raw = '{"v":1,"app":"openintercom","ip":"192.168.43.1","port":7420,"room":"AB12CD34"}';
+    const raw = '{"v":1,"app":"neartalk","ip":"192.168.43.1","port":7420,"room":"AB12CD34"}';
     final invite = JoinInvite.tryParse(raw);
     expect(invite, isNotNull);
     expect(invite!.hostIp, '192.168.43.1');

@@ -11,8 +11,8 @@ typedef SignalSender = Future<void> Function(String toId, RoomMessage message);
 typedef TalkingListener = void Function(String peerId, bool talking);
 
 /// Host-star WebRTC audio: each guest talks to the host; host relays tracks.
-class IntercomAudioSession {
-  IntercomAudioSession({
+class RoomAudioSession {
+  RoomAudioSession({
     required this.selfId,
     required this.isHost,
     required this.sendSignal,

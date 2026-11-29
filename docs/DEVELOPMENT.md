@@ -17,7 +17,7 @@ flutter doctor --android-licenses
 ## Clone / open
 
 ```bash
-cd "path/to/open-intercom"
+cd "path/to/near-talk"   # or your local folder name
 flutter pub get
 ```
 

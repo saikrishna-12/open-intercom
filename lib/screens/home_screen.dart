@@ -46,7 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<bool> _ensureMicPermission() async {
     final status = await Permission.microphone.request();
     if (status.isGranted) return true;
-    _showError('Microphone permission is required for intercom audio.');
+    _showError('Microphone permission is required for NearTalk audio.');
     return false;
   }
 
@@ -179,7 +179,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('OpenIntercom'),
+        title: const Text('NearTalk'),
         actions: [
           IconButton(
             tooltip: 'Mic calibration',

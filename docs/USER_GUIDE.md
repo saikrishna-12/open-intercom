@@ -1,4 +1,6 @@
-# OpenIntercom user guide
+# NearTalk user guide
+
+NearTalk is an independent local walkie-talkie style app. It is not affiliated with Intercom, Inc.
 
 ## Before you start
 
@@ -8,7 +10,7 @@
 
 ## Create a room (host)
 
-1. Open **OpenIntercom**.
+1. Open **NearTalk**.
 2. Enter your name.
 3. Confirm **This phone Wi‑Fi IP** is shown (tap refresh if needed).
 4. Tap **Create room (become host)**.
@@ -72,8 +74,8 @@ In a room, tap **Voice command**, wait for **Listening…**, then say one of:
 
 | Say | What happens |
 |-----|----------------|
-| Mute my intercom | Your mic off |
-| Unmute my intercom | Your mic on |
+| Mute my mic | Your mic off |
+| Unmute my mic | Your mic on |
 | Switch to full duplex | Host changes room mode |
 | Switch to walkie-talkie | Host enables PTT |
 | Leave room | Guest leaves |

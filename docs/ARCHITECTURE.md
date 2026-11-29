@@ -1,8 +1,8 @@
-# OpenIntercom architecture
+# NearTalk architecture
 
 ## Goals
 
-- Multi-device local intercom without internet
+- Multi-device local group voice without internet
 - One **host** phone creates the room and relays media
 - Guests join with QR or IP
 - Full duplex and push-to-talk
@@ -14,14 +14,14 @@
 ┌─────────────────────────────────────────────────────────┐
 │                     Host phone                          │
 │  SignalingServer (HTTP/WS :7420)                        │
-│  IntercomAudioSession (isHost=true)                     │
+│  RoomAudioSession (isHost=true)                     │
 │       ▲ PC ◄── track relay ──► PC ▲                     │
 └───────┼────────────────────────────┼────────────────────┘
         │ WebRTC + WS                │ WebRTC + WS
 ┌───────┴──────────┐        ┌────────┴─────────┐
 │ Guest A          │        │ Guest B          │
 │ SignalingClient  │        │ SignalingClient  │
-│ IntercomAudio    │        │ IntercomAudio    │
+│ RoomAudioSession │        │ RoomAudioSession │
 └──────────────────┘        └──────────────────┘
 ```
 
@@ -35,7 +35,7 @@
 |------|----------------|
 | `services/signaling_server.dart` | Bind local HTTP server, upgrade `/ws`, room roster, mode/mute/talking, forward WebRTC signals to host UI |
 | `services/signaling_client.dart` | Join host, wait for `welcome`, send/receive signals |
-| `services/intercom_audio.dart` | `getUserMedia`, peer connections, offer/answer/ICE, PTT/mute track enable, apply audio profile |
+| `services/room_audio.dart` | `getUserMedia`, peer connections, offer/answer/ICE, PTT/mute track enable, apply audio profile |
 | `services/voice_commands.dart` | `speech_to_text` listen + phrase matching |
 | `services/audio_settings_store.dart` | Persist `AudioProfile` in SharedPreferences |
 | `models/room_message.dart` | Wire protocol message types |
@@ -76,7 +76,7 @@ JSON example:
 ```json
 {
   "v": 1,
-  "app": "openintercom",
+  "app": "neartalk",
   "ip": "192.168.43.1",
   "port": 7420,
   "room": "AB12CD34"

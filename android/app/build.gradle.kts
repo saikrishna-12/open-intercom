@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.openintercom.open_intercom"
+    namespace = "com.neartalk.near_talk"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.openintercom.open_intercom"
+        applicationId = "com.neartalk.near_talk"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

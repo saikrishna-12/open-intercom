@@ -167,7 +167,7 @@ class _MicCalibrationScreenState extends State<MicCalibrationScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Profiles tune echo cancellation, noise suppression, and filters used for live intercom audio.',
+                  'Profiles tune echo cancellation, noise suppression, and filters used for live group voice.',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),

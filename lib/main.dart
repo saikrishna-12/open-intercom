@@ -4,16 +4,16 @@ import 'screens/home_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const OpenIntercomApp());
+  runApp(const NearTalkApp());
 }
 
-class OpenIntercomApp extends StatelessWidget {
-  const OpenIntercomApp({super.key});
+class NearTalkApp extends StatelessWidget {
+  const NearTalkApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'OpenIntercom',
+      title: 'NearTalk',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(

@@ -16,12 +16,12 @@ Recognition language is requested as **`en_US`**. Phrases are matched case-insen
 
 | Canonical phrase | Also matches (examples) | Action | Who |
 |------------------|-------------------------|--------|-----|
-| Mute my intercom | “mute”, “mic off”, “microphone off” | Mute local mic | Anyone |
-| Unmute my intercom | “unmute”, “mic on”, “open mic” | Unmute local mic | Anyone |
+| Mute my mic | “mute”, “mic off”, “mute NearTalk” | Mute local mic | Anyone |
+| Unmute my mic | “unmute”, “mic on”, “unmute NearTalk” | Unmute local mic | Anyone |
 | Switch to full duplex | “full duplex”, “hands free” | Set room to full duplex | **Host only** |
 | Switch to walkie-talkie | “walkie”, “push to talk”, “PTT” | Set room to PTT | **Host only** |
 | Leave room | “leave”, “disconnect”, “exit room” | Leave room | **Guest** (host is told to say End room) |
-| End room | “end room”, “close room”, “stop intercom” | Tear down room | **Host** |
+| End room | “end room”, “close room”, “stop NearTalk” | Tear down room | **Host** |
 | Show help | “help”, “commands” | Open help screen | Anyone |
 
 Matching logic lives in `VoiceCommandService.matchCommand` (`lib/services/voice_commands.dart`). Prefer updating that function and this table together.
@@ -35,4 +35,4 @@ Matching logic lives in `VoiceCommandService.matchCommand` (`lib/services/voice_
 
 ## Related settings
 
-Mic calibration does **not** change which phrases work; it only tunes WebRTC noise/echo constraints used for intercom audio.
+Mic calibration does **not** change which phrases work; it only tunes WebRTC noise/echo constraints used for live group voice.
